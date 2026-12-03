@@ -160,8 +160,8 @@ more than one, the props are composed:
 
 ```ts
 keySelector: stringComposeKeySelectors(
-    createPropSelector<{ accountId: number }>().accountId(),
-    createPropSelector<{ symbolId: number }>().symbolId()
+    createPropSelector<{ userId: number }>().userId(),
+    createPropSelector<{ itemId: number }>().itemId()
 ),
 ```
 

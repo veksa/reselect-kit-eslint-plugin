@@ -58,11 +58,11 @@ import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
-        (state: unknown, props: { symbolId: number | undefined }) => props.symbolId,
+        (state: unknown, props: { itemId: number | undefined }) => props.itemId,
     ],
     () => 1,
 )({
-    keySelector: createPropSelector<{ symbolId: number | undefined }>().symbolId(),
+    keySelector: createPropSelector<{ itemId: number | undefined }>().itemId(),
 });
 `,
     },
@@ -190,7 +190,7 @@ createCachedSelector(
     ],
     (key: string) => key,
 )({
-    keySelector: (state: {}, props: { accountId: number }) => props.accountId,
+    keySelector: (state: {}, props: { userId: number }) => props.userId,
 });
 `,
       output: stripIndent`
