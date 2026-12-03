@@ -16,7 +16,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git@github.com:veksa/reselect-kit-eslint-plugin.git"
+    "url": "git+https://github.com/veksa/reselect-kit-eslint-plugin.git"
   },
   "files": [
     "lib/"
@@ -39,7 +39,9 @@
     "test": "jest",
     "test:coverage": "jest --coverage",
     "build": "shx rm -rf lib && tsc --outDir lib -m node16 --moduleResolution node16 --declaration",
-    "prepack": "yarn build"
+    "prepack": "yarn build",
+    "check-all": "yarn fmt:check && yarn lint && yarn compile && yarn test:coverage && yarn build",
+    "release": "node scripts/release.mjs"
   },
   "dependencies": {
     "@typescript-eslint/utils": "^8.66.0"
