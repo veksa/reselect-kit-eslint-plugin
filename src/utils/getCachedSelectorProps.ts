@@ -9,9 +9,12 @@ import { getSelectorProps, getTypeArguments } from './getSelectorProps';
  * passed in, so a mismatching key selector would look like a prop the selector
  * itself declares and the rule could never flag it.
  *
- * The creator call keeps the untouched value as the default of its `KeyParams`
- * type parameter - `<KeyParams extends readonly any[] = [props: Props]>(...)` -
- * which is what every cached selector creator of reselect-kit is typed with.
+ * The creator call keeps the untouched value as the default of the first type
+ * parameter of its first call signature. reselect-kit types every cached
+ * creator that way: `createCachedSelector`'s second call defaults its
+ * `KeySelectorParams` to `[...InputParams<InputSelectors>]` on both of its
+ * overloads, the structured and sequence creators default `KeyParams` to the
+ * merged props of their selectors.
  */
 export const getCachedSelectorProps = (
   callExpression: ts.CallExpression,

@@ -27,7 +27,7 @@ yarn add eslint-plugin-reselect-kit --dev
 | ESLint                      | 8.57, 9 or 10 - flat config or eslintrc         |
 | `@typescript-eslint/parser` | 8.44 or later, configured with type information |
 | TypeScript                  | 5.4 up to 6.0                                   |
-| Node                        | 20, 22 or 24                                    |
+| Node                        | 22 or 24                                        |
 
 CI runs the suite against every combination above. The TypeScript ceiling comes from
 `@typescript-eslint`, which supports `>=4.8.4 <6.1.0`.

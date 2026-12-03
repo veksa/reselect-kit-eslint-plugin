@@ -40,6 +40,29 @@ const areTypesEqual = (
   );
 };
 
+const hasMatch = (
+  selectorProperty: ParameterInfo,
+  keySelectorParameters: ParameterInfo[],
+  typeChecker: ts.TypeChecker,
+) =>
+  keySelectorParameters.some((keySelectorProperty) => {
+    return (
+      selectorProperty.name === keySelectorProperty.name &&
+      selectorProperty.isOptional === keySelectorProperty.isOptional &&
+      areTypesEqual(selectorProperty, keySelectorProperty, typeChecker)
+    );
+  });
+
+/** Whether every selector prop has its match among the key selector's props. */
+export const isSubsetOf = (
+  selectorParameters: ParameterInfo[],
+  keySelectorParameters: ParameterInfo[],
+  typeChecker: ts.TypeChecker,
+) =>
+  selectorParameters.every((selectorProperty) =>
+    hasMatch(selectorProperty, keySelectorParameters, typeChecker),
+  );
+
 export const areParametersDifferent = (
   selectorParameters: ParameterInfo[],
   keySelectorParameters: ParameterInfo[],
@@ -49,13 +72,5 @@ export const areParametersDifferent = (
     return true;
   }
 
-  return selectorParameters.some((selectorProperty) => {
-    return !keySelectorParameters.find((keySelectorProperty) => {
-      return (
-        selectorProperty.name === keySelectorProperty.name &&
-        selectorProperty.isOptional === keySelectorProperty.isOptional &&
-        areTypesEqual(selectorProperty, keySelectorProperty, typeChecker)
-      );
-    });
-  });
+  return !isSubsetOf(selectorParameters, keySelectorParameters, typeChecker);
 };

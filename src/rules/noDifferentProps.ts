@@ -1,6 +1,5 @@
-import { getCachedSelectorCreatorOptions } from '../utils/getCachedSelectorCreatorOptions';
-import { getKeySelector } from '../utils/getKeySelector';
-import { areParametersDifferent } from '../utils/areParametersDifferent';
+import { getKeySelectorType } from '../utils/getKeySelectorType';
+import { areParametersDifferent, isSubsetOf } from '../utils/areParametersDifferent';
 import { getPropSelectorText } from '../utils/getPropSelectorText';
 import { isCachedSelectorCreator } from '../utils/isCachedSelectorCreator';
 import { ParameterInfo, getParametersFromProps } from '../utils/getParametersFromProps';
@@ -77,14 +76,9 @@ const create: IRule['create'] = (context) => {
       const tsNode = esTreeNodeToTSNodeMap.get(callExpression);
 
       if (isCachedSelectorCreator(tsNode, typeChecker)) {
-        const cachedOptions = getCachedSelectorCreatorOptions(tsNode, typeChecker);
-        const keySelector = getKeySelector(cachedOptions);
+        const keySelectorType = getKeySelectorType(tsNode, typeChecker);
 
-        if (keySelector && keySelector.valueDeclaration) {
-          const keySelectorType = typeChecker.getTypeOfSymbolAtLocation(
-            keySelector,
-            keySelector.valueDeclaration,
-          );
+        if (keySelectorType) {
           const keySelectorProps = getSelectorProps(keySelectorType, typeChecker);
           const cachedSelectorProps = getCachedSelectorProps(tsNode, typeChecker);
 
@@ -92,6 +86,13 @@ const create: IRule['create'] = (context) => {
           const keySelectorParameters = getParametersFromProps(keySelectorProps, typeChecker);
 
           if (areParametersDifferent(selectorParameters, keySelectorParameters, typeChecker)) {
+            // A key selector reading every prop of the selector and more keys
+            // the cache on something the selector does not declare: either a
+            // mistake, or a cache dimension on purpose. Rewriting it to the
+            // selector's props would silently merge those entries, so this
+            // case is reported but not fixed.
+            const addsProps = isSubsetOf(selectorParameters, keySelectorParameters, typeChecker);
+
             context.report({
               messageId: Errors.DifferentProps,
               node: callExpression.arguments[0],
@@ -100,14 +101,18 @@ const create: IRule['create'] = (context) => {
                 keySelectorParameters: getParametersText(keySelectorParameters),
               },
               fix(fixer: any) {
+                if (addsProps) {
+                  return null;
+                }
+
                 const argument = callExpression.arguments[0];
 
+                // Not a subset, so the selector has at least one prop.
                 const propSelectors = selectorParameters.map(getPropSelectorText);
                 const isComposedSelector = propSelectors.length > 1;
-                const isDefaultKeySelector = propSelectors.length === 0;
                 const composedPropSelector = isComposedSelector
                   ? `${composer}(\n        ${propSelectors.join(',\n        ')}\n    )`
-                  : (propSelectors[0] ?? 'defaultKeySelector');
+                  : propSelectors[0];
 
                 if (argument.type === AST_NODE_TYPES.ObjectExpression) {
                   const commaTokenFix = getCommaTokenFix(fixer, argument, sourceCode);
@@ -122,9 +127,6 @@ const create: IRule['create'] = (context) => {
                   const specifierNames = ['createPropSelector'];
                   if (isComposedSelector) {
                     specifierNames.push(composer);
-                  }
-                  if (isDefaultKeySelector) {
-                    specifierNames.push('defaultKeySelector');
                   }
 
                   const importFix = getImportFix(

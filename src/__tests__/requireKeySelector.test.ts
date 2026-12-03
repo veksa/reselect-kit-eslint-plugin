@@ -356,3 +356,38 @@ createCachedSequenceSelector([])({
     },
   ],
 });
+
+ruleTester.run('require-key-selector-reselect-kit-2', requireKeySelectorRule, {
+  valid: [
+    // The key selector given as the second call's argument itself.
+    {
+      code: stripIndent`
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
+
+createCachedSelector(
+    [
+        (state: unknown, props: { prop1: number }) => props.prop1,
+    ],
+    () => 1,
+)(createPropSelector<{ prop1: number }>().prop1());
+        `,
+    },
+  ],
+  invalid: [
+    // No second-call argument at all: reported on the call, nothing to fix.
+    {
+      code: stripIndent`
+import {createCachedSelector} from 'reselect-kit';
+
+createCachedSelector(
+    [
+        () => 1,
+    ],
+    () => 1,
+)();
+        `,
+      output: null,
+      errors: [{ messageId: Errors.KeySelectorIsMissing }],
+    },
+  ],
+});

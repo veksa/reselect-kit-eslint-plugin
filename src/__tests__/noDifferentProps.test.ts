@@ -580,16 +580,9 @@ createCachedSelector(
     keySelector: createPropSelector<{ prop2: number }>().prop2(),
 });
         `,
-      output: stripIndent`
-import {createCachedSelector, createPropSelector, defaultKeySelector} from 'reselect-kit';
-
-createCachedSelector(
-    [],
-    () => 1,
-)({
-    keySelector: defaultKeySelector,
-});
-        `,
+      // The key selector adds props: reported, but not rewritten, since the
+      // extra key may be a cache dimension on purpose.
+      output: null,
       errors: [
         {
           messageId: Errors.DifferentProps,
@@ -913,6 +906,130 @@ createCachedSequenceSelector([
           messageId: Errors.DifferentProps,
         },
       ],
+    },
+  ],
+});
+
+ruleTester.run('no-different-props-reselect-kit-2', noDifferentPropsRule, {
+  valid: [
+    // The key selector given as the second call's argument itself.
+    {
+      code: stripIndent`
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
+
+createCachedSelector(
+    [
+        (state: unknown, props: { prop1: number }) => props.prop1,
+    ],
+    () => 1,
+)(createPropSelector<{ prop1: number }>().prop1());
+        `,
+    },
+  ],
+  invalid: [
+    // A key selector given as a function is compared too; there is no
+    // options object to rewrite, so it is not fixed.
+    {
+      code: stripIndent`
+import {createCachedSelector} from 'reselect-kit';
+
+createCachedSelector(
+    [
+        (state: unknown, props: { prop1: number }) => props.prop1,
+    ],
+    () => 1,
+)((state: unknown, props: { prop2: string }) => props.prop2);
+        `,
+      output: null,
+      errors: [{ messageId: Errors.DifferentProps }],
+    },
+    // A key selector reading the selector's props and more: reported, not fixed.
+    {
+      code: stripIndent`
+import {createCachedSelector, createPropSelector, stringComposeKeySelectors} from 'reselect-kit';
+
+createCachedSelector(
+    [
+        (state: unknown, props: { prop1: number }) => props.prop1,
+    ],
+    () => 1,
+)({
+    keySelector: stringComposeKeySelectors(
+        createPropSelector<{ prop1: number }>().prop1(),
+        createPropSelector<{ prop2: number }>().prop2(),
+    ),
+});
+        `,
+      output: null,
+      errors: [{ messageId: Errors.DifferentProps }],
+    },
+    // The fix adds to the import as written, after its last value specifier:
+    // aliases and type-only specifiers stay.
+    {
+      code: stripIndent`
+import {createCachedSelector as cached, type Selector} from 'reselect-kit';
+
+export type S = Selector<unknown, number>;
+
+cached(
+    [
+        (state: unknown, props: { prop1: number }) => props.prop1,
+    ],
+    () => 1,
+)({
+    keySelector: (state: unknown, props: { prop2: string }) => props.prop2,
+});
+        `,
+      output: stripIndent`
+import {createCachedSelector as cached, createPropSelector, type Selector} from 'reselect-kit';
+
+export type S = Selector<unknown, number>;
+
+cached(
+    [
+        (state: unknown, props: { prop1: number }) => props.prop1,
+    ],
+    () => 1,
+)({
+    keySelector: createPropSelector<{ prop1: number }>().prop1(),
+});
+        `,
+      errors: [{ messageId: Errors.DifferentProps }],
+    },
+    // A type-only import is left alone: the fix adds an import of its own.
+    {
+      code: stripIndent`
+import type {Selector} from 'reselect-kit';
+import {cached} from './aliases';
+
+export type S = Selector<unknown, number>;
+
+cached(
+    [
+        (state: unknown, props: { prop1: number }) => props.prop1,
+    ],
+    () => 1,
+)({
+    keySelector: (state: unknown, props: { prop2: string }) => props.prop2,
+});
+        `,
+      output: stripIndent`
+import {createPropSelector} from 'reselect-kit';
+import type {Selector} from 'reselect-kit';
+import {cached} from './aliases';
+
+export type S = Selector<unknown, number>;
+
+cached(
+    [
+        (state: unknown, props: { prop1: number }) => props.prop1,
+    ],
+    () => 1,
+)({
+    keySelector: createPropSelector<{ prop1: number }>().prop1(),
+});
+        `,
+      errors: [{ messageId: Errors.DifferentProps }],
     },
   ],
 });

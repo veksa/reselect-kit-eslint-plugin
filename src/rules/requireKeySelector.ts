@@ -1,6 +1,5 @@
 import { AST_NODE_TYPES, ESLintUtils, TSESLint } from '@typescript-eslint/utils';
-import { getCachedSelectorCreatorOptions } from '../utils/getCachedSelectorCreatorOptions';
-import { getKeySelector } from '../utils/getKeySelector';
+import { getKeySelectorType } from '../utils/getKeySelectorType';
 import { isCachedSelectorCreator } from '../utils/isCachedSelectorCreator';
 import { getImportFix } from '../utils/getImportFix';
 import { getCommaTokenFix } from '../utils/getCommaTokenFix';
@@ -37,19 +36,17 @@ const create: IRule['create'] = (context) => {
       const tsNode = esTreeNodeToTSNodeMap.get(callExpression);
 
       if (isCachedSelectorCreator(tsNode, typeChecker)) {
-        const cachedOptions = getCachedSelectorCreatorOptions(tsNode, typeChecker);
-        const keySelector = getKeySelector(cachedOptions);
-
-        if (keySelector === undefined) {
+        if (getKeySelectorType(tsNode, typeChecker) === undefined) {
           context.report({
             messageId: Errors.KeySelectorIsMissing,
-            node: callExpression.arguments[0],
+            // `creator(...)()` has no argument to point at.
+            node: callExpression.arguments[0] ?? callExpression,
             fix(fixer) {
               const argument = callExpression.arguments[0];
 
               const defaultKeySelector = `defaultKeySelector`;
 
-              if (argument.type === AST_NODE_TYPES.ObjectExpression) {
+              if (argument?.type === AST_NODE_TYPES.ObjectExpression) {
                 const commaTokenFix = getCommaTokenFix(fixer, argument, sourceCode);
 
                 const keySelectorFix = getKeySelectorFix(
