@@ -12,8 +12,7 @@ ruleTester.run('no-different-props-composer-option', noDifferentPropsRule, {
     {
       options: [{ composer: 'arrayComposeKeySelectors' }],
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -26,8 +25,7 @@ createCachedSelector(
 });
 `,
       output: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector, arrayComposeKeySelectors} from 'reselect-kit';
+import {createCachedSelector, createPropSelector, arrayComposeKeySelectors} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -51,8 +49,7 @@ createCachedSelector(
     // No option given: the default composer is used.
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -65,8 +62,7 @@ createCachedSelector(
 });
 `,
       output: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector, ${defaultComposer}} from 'reselect-kit';
+import {createCachedSelector, createPropSelector, ${defaultComposer}} from 'reselect-kit';
 
 createCachedSelector(
     [

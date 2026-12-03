@@ -1,8 +1,10 @@
 # eslint-plugin-reselect-kit
 
 ESLint rules that keep cached selectors and their key selectors in sync when using
-[reselect-kit](https://github.com/veksa/reselect-kit) and
-[@veksa/re-reselect](https://github.com/veksa/re-reselect).
+[reselect-kit](https://github.com/veksa/reselect-kit) 2.
+
+Version 2 of the plugin follows reselect-kit 2, which has its own `createCachedSelector`.
+For reselect-kit 1 with `@veksa/re-reselect`, use version 1 of the plugin.
 
 A cached selector memoizes per key, so a key selector that reads different props than
 the selector itself produces cache entries that never hit - or collide. Both rules are
@@ -104,7 +106,7 @@ re-binding are followed:
 
 ```ts
 // utils/redux.ts
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector} from 'reselect-kit';
 
 export {createCachedStructuredSelector as cachedStruct} from 'reselect-kit';
 export const cachedSelector = createCachedSelector;
@@ -131,8 +133,7 @@ selector itself declares - a different name, a different type, or a different
 optionality all count.
 
 ```ts
-import { createCachedSelector } from '@veksa/re-reselect';
-import { createPropSelector } from 'reselect-kit';
+import { createCachedSelector, createPropSelector } from 'reselect-kit';
 
 // error: selector parameters = { itemId: number }, key selector parameters = { id: number }
 createCachedSelector(

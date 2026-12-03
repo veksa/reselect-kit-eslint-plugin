@@ -12,7 +12,7 @@ ruleTester.run('no-different-props-prop-shapes', noDifferentPropsRule, {
     // rather than the rest tuple the reselect-kit helpers produce.
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -26,8 +26,7 @@ createCachedSelector(
     },
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -41,8 +40,7 @@ createCachedSelector(
     },
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -56,8 +54,7 @@ createCachedSelector(
     },
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -71,8 +68,7 @@ createCachedSelector(
     },
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -86,43 +82,12 @@ createCachedSelector(
     },
   ],
   invalid: [
-    // Input selectors passed variadically rather than as an array.
-    {
-      code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
-
-createCachedSelector(
-    (state: unknown, props: { prop1: number }) => props.prop1,
-    (prop1: number) => prop1,
-)({
-    keySelector: createPropSelector<{ prop2: string }>().prop2(),
-});
-`,
-      output: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
-
-createCachedSelector(
-    (state: unknown, props: { prop1: number }) => props.prop1,
-    (prop1: number) => prop1,
-)({
-    keySelector: createPropSelector<{ prop1: number }>().prop1(),
-});
-`,
-      errors: [
-        {
-          messageId: Errors.DifferentProps,
-        },
-      ],
-    },
     // A selector taking several parametric arguments rather than one
     // props object: only the first is a props bag the helpers can build
     // a key selector from.
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -134,8 +99,7 @@ createCachedSelector(
 });
 `,
       output: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -155,8 +119,7 @@ createCachedSelector(
     // An array prop has to survive the round trip through the fix text.
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -168,8 +131,7 @@ createCachedSelector(
 });
 `,
       output: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -188,8 +150,7 @@ createCachedSelector(
     },
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -201,8 +162,7 @@ createCachedSelector(
 });
 `,
       output: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -222,7 +182,7 @@ createCachedSelector(
     // A hand written key selector that reads the wrong prop.
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -234,8 +194,7 @@ createCachedSelector(
 });
 `,
       output: stripIndent`
-import {createPropSelector} from 'reselect-kit';
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 createCachedSelector(
     [

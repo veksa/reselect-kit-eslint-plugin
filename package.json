@@ -1,12 +1,11 @@
 {
   "name": "eslint-plugin-reselect-kit",
   "version": "1.1.1",
-  "description": "ESLint plugin to enforce best practices when using reselect and reselect-kit libraries",
+  "description": "ESLint plugin to enforce best practices when using reselect-kit",
   "keywords": [
     "eslint",
     "eslintplugin",
     "memoization",
-    "reselect",
     "reselect-kit",
     "selector"
   ],
@@ -53,9 +52,6 @@
     "@types/react-dom": "^19.2.4",
     "@typescript-eslint/parser": "^8.66.0",
     "@typescript-eslint/rule-tester": "^8.66.0",
-    "@veksa/re-reselect": "^5.1.6",
-    "@veksa/react-redux": "^9.3.2",
-    "@veksa/reselect": "^5.2.2",
     "common-tags": "^1.8.2",
     "eslint": "^10.8.1",
     "jest": "^30.4.2",
@@ -63,7 +59,8 @@
     "oxlint": "^1.78.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "reselect-kit": "^1.1.2",
+    "react-redux": "^9.3.1",
+    "reselect-kit": "github:veksa/reselect-kit#feat/own-selector-core",
     "shx": "^0.4.0",
     "ts-jest": "^29.4.12",
     "typescript": "6.0.3"

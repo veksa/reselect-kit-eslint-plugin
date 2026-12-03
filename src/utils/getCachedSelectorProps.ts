@@ -11,8 +11,7 @@ import { getSelectorProps, getTypeArguments } from './getSelectorProps';
  *
  * The creator call keeps the untouched value as the default of its `KeyParams`
  * type parameter - `<KeyParams extends readonly any[] = [props: Props]>(...)` -
- * which is what every cached selector creator of reselect-kit and re-reselect
- * is typed with.
+ * which is what every cached selector creator of reselect-kit is typed with.
  */
 export const getCachedSelectorProps = (
   callExpression: ts.CallExpression,

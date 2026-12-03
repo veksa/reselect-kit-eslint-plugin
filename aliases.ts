@@ -4,9 +4,9 @@
  *
  * Only used by the rule tests, through `file.ts`.
  */
-import { createCachedSelector } from '@veksa/re-reselect';
+import { createCachedSelector } from 'reselect-kit';
 
-export { createCachedSelector as cached } from '@veksa/re-reselect';
+export { createCachedSelector as cached } from 'reselect-kit';
 export {
   createCachedSequenceSelector as cachedSeq,
   createCachedStructuredSelector as cachedStruct,

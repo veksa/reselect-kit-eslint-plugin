@@ -12,8 +12,7 @@ ruleTester.run('no-different-props-without-autofix', noDifferentPropsRule, {
   invalid: [
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 const getOptions = () => ({
     keySelector: createPropSelector<{ prop2: string }>().prop2(),
@@ -40,7 +39,7 @@ ruleTester.run('require-key-selector-without-autofix', requireKeySelectorRule, {
   invalid: [
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector} from 'reselect-kit';
 
 const getOptions = () => ({});
 
@@ -82,8 +81,7 @@ ruleTester.run('no-different-props-union-options', noDifferentPropsRule, {
   valid: [
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 declare const flag: boolean;
 

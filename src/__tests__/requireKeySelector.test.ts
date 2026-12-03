@@ -8,8 +8,7 @@ ruleTester.run('require-key-create-cached-selector', requireKeySelectorRule, {
   valid: [
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 const getDefaultOptions = () => ({
     keySelector: () => 1,
@@ -25,7 +24,7 @@ createCachedSelector(
     },
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector} from 'reselect-kit';
 
 const getDefaultOptions = () => ({});
 
@@ -40,7 +39,7 @@ createCachedSelector(
     },
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector} from 'reselect-kit';
 
 const getDefaultOptions = () => ({});
 
@@ -57,7 +56,7 @@ createCachedSelector(
   invalid: [
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector} from 'reselect-kit';
 
 const getDefaultOptions = () => ({});
 
@@ -69,8 +68,7 @@ createCachedSelector(
 });
 `,
       output: stripIndent`
-import {defaultKeySelector} from 'reselect-kit';
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector, defaultKeySelector} from 'reselect-kit';
 
 const getDefaultOptions = () => ({});
 
@@ -90,7 +88,7 @@ createCachedSelector(
     },
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector} from 'reselect-kit';
 
 createCachedSelector(
     [],
@@ -98,8 +96,7 @@ createCachedSelector(
 )({});
 `,
       output: stripIndent`
-import {defaultKeySelector} from 'reselect-kit';
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector, defaultKeySelector} from 'reselect-kit';
 
 createCachedSelector(
     [],
@@ -116,8 +113,7 @@ createCachedSelector(
     },
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 const getDefaultOptions = () => ({});
 
@@ -129,8 +125,7 @@ createCachedSelector(
 });
 `,
       output: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {createPropSelector, defaultKeySelector} from 'reselect-kit';
+import {createCachedSelector, createPropSelector, defaultKeySelector} from 'reselect-kit';
 
 const getDefaultOptions = () => ({});
 
@@ -150,8 +145,7 @@ createCachedSelector(
     },
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {defaultKeySelector} from 'reselect-kit';
+import {createCachedSelector, defaultKeySelector} from 'reselect-kit';
 
 const getDefaultOptions = () => ({});
 
@@ -163,8 +157,7 @@ createCachedSelector(
 });
 `,
       output: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
-import {defaultKeySelector} from 'reselect-kit';
+import {createCachedSelector, defaultKeySelector} from 'reselect-kit';
 
 const getDefaultOptions = () => ({});
 

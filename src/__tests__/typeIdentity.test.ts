@@ -12,7 +12,7 @@ ruleTester.run('no-different-props-type-identity', noDifferentPropsRule, {
     // read `Status` as different from the union it stands for.
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector} from 'reselect-kit';
 
 type Status = 'active' | 'closed';
 
@@ -28,7 +28,7 @@ createCachedSelector(
     },
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector} from 'reselect-kit';
 
 type Meta = {code: number};
 
@@ -45,7 +45,7 @@ createCachedSelector(
     // An intersection is printed in the order it was written.
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector} from 'reselect-kit';
 
 interface M1 {
     m1: number;
@@ -68,7 +68,7 @@ createCachedSelector(
     // The declaration of an instantiated generic prop still reads `value: T`.
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector} from 'reselect-kit';
 
 interface Props<T> {
     value: T;
@@ -87,7 +87,7 @@ createCachedSelector(
     // A prop made optional by a mapped type has no question token to read.
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector} from 'reselect-kit';
 
 interface ItemProps {
     itemId: number;
@@ -110,7 +110,7 @@ createCachedSelector(
     // catching.
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -122,8 +122,7 @@ createCachedSelector(
 });
 `,
       output: stripIndent`
-import {createPropSelector} from 'reselect-kit';
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 createCachedSelector(
     [
@@ -144,7 +143,7 @@ createCachedSelector(
     // declaration is not in scope where the fix lands.
     {
       code: stripIndent`
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector} from 'reselect-kit';
 
 interface Props<T> {
     value: T;
@@ -160,8 +159,7 @@ createCachedSelector(
 });
 `,
       output: stripIndent`
-import {createPropSelector} from 'reselect-kit';
-import {createCachedSelector} from '@veksa/re-reselect';
+import {createCachedSelector, createPropSelector} from 'reselect-kit';
 
 interface Props<T> {
     value: T;
